@@ -16,6 +16,7 @@ import vidaCategoriaRoutes from './routes/vidaCategoriaRoutes';
 import vidaItemRoutes from './routes/vidaItemRoutes';
 import vidaTagRoutes from './routes/vidaTagRoutes';
 import vidaLibroRoutes from './routes/vidaLibroRoutes';
+import ahoraRoutes from './routes/ahoraRoutes';
 
 const app = express();
 
@@ -67,6 +68,7 @@ app.use('/api/vida/categorias', vidaCategoriaRoutes);
 app.use('/api/vida/items', vidaItemRoutes);
 app.use('/api/vida/tags', vidaTagRoutes);
 app.use('/api/vida/libros', vidaLibroRoutes);
+app.use('/api/ahora', ahoraRoutes);
 
 app.use(techRoutes);
 

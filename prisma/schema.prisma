@@ -195,6 +195,14 @@ model VidaLibro {
   updatedAt   DateTime @updatedAt
 }
 
+// Fila única (id fijo 1) con lo que muestra la ventana "Ahora" de la web. La forma de `datos` la
+// fija src/utils/ahoraData.ts
+model Ahora {
+  id        Int      @id @default(1)
+  datos     Json
+  updatedAt DateTime @updatedAt
+}
+
 // Fila única (id fijo 1) con la cifra libre que se muestra en el panel de la isla portal.
 model VidaLecturasInfo {
   id        Int      @id @default(1)
