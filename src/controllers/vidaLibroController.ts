@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { prisma } from '../utils/prisma';
+import { isHttpUrl } from '../utils/httpUrl';
 
 // GET /api/vida/libros (público, catálogo /libros)
 // Devuelve el catálogo completo de una vez: la página agrupa/filtra/busca en el
@@ -22,6 +23,7 @@ export const getLibros = async (req: Request, res: Response) => {
         genero: l.genero,
         nota: l.nota,
         color: l.color,
+        portadaUrl: l.portadaUrl,
       })),
     });
   } catch (error) {
@@ -113,6 +115,11 @@ export const getLibroById = async (req: Request, res: Response): Promise<void> =
 };
 
 export const createLibro = async (req: Request, res: Response): Promise<void> => {
+  const { portadaUrl } = req.body;
+  if (portadaUrl && !isHttpUrl(String(portadaUrl))) {
+    res.status(400).json({ error: 'La portada debe empezar por http:// o https://' });
+    return;
+  }
   try {
     const { titulo, autor, anioLectura, genero, nota, color, paginas, destacado, orden } = req.body;
     const libro = await prisma.vidaLibro.create({
@@ -123,6 +130,7 @@ export const createLibro = async (req: Request, res: Response): Promise<void> =>
         genero: genero || null,
         nota: nota || null,
         color: color || null,
+        portadaUrl: portadaUrl || null,
         paginas: paginas != null && paginas !== '' ? Number(paginas) : null,
         destacado: Boolean(destacado),
         orden: orden != null ? Number(orden) : 0,
@@ -137,6 +145,11 @@ export const createLibro = async (req: Request, res: Response): Promise<void> =>
 
 export const updateLibro = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
+  const { portadaUrl } = req.body;
+  if (portadaUrl && !isHttpUrl(String(portadaUrl))) {
+    res.status(400).json({ error: 'La portada debe empezar por http:// o https://' });
+    return;
+  }
   try {
     const { titulo, autor, anioLectura, genero, nota, color, paginas, destacado, orden } = req.body;
     const data: any = {};
@@ -146,6 +159,7 @@ export const updateLibro = async (req: Request, res: Response): Promise<void> =>
     if (genero !== undefined) data.genero = genero || null;
     if (nota !== undefined) data.nota = nota || null;
     if (color !== undefined) data.color = color || null;
+    if (portadaUrl !== undefined) data.portadaUrl = portadaUrl || null;
     if (paginas !== undefined) data.paginas = paginas !== '' ? Number(paginas) : null;
     if (destacado !== undefined) data.destacado = Boolean(destacado);
     if (orden !== undefined) data.orden = Number(orden);

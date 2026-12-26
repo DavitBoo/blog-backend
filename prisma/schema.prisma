@@ -189,6 +189,7 @@ model VidaLibro {
   nota        String?
   color       String?
   paginas     Int?
+  portadaUrl  String?
   destacado   Boolean  @default(false)
   orden       Int      @default(0)
   createdAt   DateTime @default(now())

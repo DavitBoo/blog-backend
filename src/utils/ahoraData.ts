@@ -1,3 +1,5 @@
+import { isHttpUrl } from './httpUrl';
+
 type FieldType = 'text' | 'url' | 'list' | 'percent';
 type FieldValue = string | string[] | number;
 type AhoraData = Record<string, Record<string, FieldValue>>;
@@ -27,10 +29,9 @@ const parseText = (value: unknown) => {
   return text;
 };
 
-// Solo http(s): la web usa estas direcciones como enlace y como imagen
 const parseUrl = (value: unknown) => {
   const url = parseText(value);
-  if (url && !/^https?:\/\/\S+$/i.test(url)) {
+  if (url && !isHttpUrl(url)) {
     throw new AhoraDataError('Las direcciones deben empezar por http:// o https://');
   }
   return url;
