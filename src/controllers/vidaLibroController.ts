@@ -24,6 +24,7 @@ export const getLibros = async (req: Request, res: Response) => {
         nota: l.nota,
         color: l.color,
         portadaUrl: l.portadaUrl,
+        paginas: l.paginas,
       })),
     });
   } catch (error) {
